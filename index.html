@@ -2109,6 +2109,9 @@
                 if (db.cloudSync && db.cloudSync.binId) {
                     scheduleRemoteCloudPush();
                 }
+                if (typeof window.__scheduleFirebaseSync === 'function') {
+                    window.__scheduleFirebaseSync();
+                }
                 updateSaveStatusUI(savedAnywhere ? 'saved' : 'saved');
                 return true;
             }
@@ -5159,6 +5162,136 @@
             }, 350);
         };
     <\/script>
+
+    <!-- ==================================================== -->
+    <!-- FIREBASE REALTIME DATABASE LIVE SYNC (udcc-8a36c)     -->
+    <!-- ==================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getDatabase,
+            ref,
+            set,
+            onValue
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCIo9fpP2wSjRgmX3GknSx33oZWtwan9Cc",
+            authDomain: "udcc-8a36c.firebaseapp.com",
+            databaseURL: "https://udcc-8a36c-default-rtdb.firebaseio.com",
+            projectId: "udcc-8a36c",
+            storageBucket: "udcc-8a36c.firebasestorage.app",
+            messagingSenderId: "971272247818",
+            appId: "1:971272247818:web:acbea2fb1506cb1a135df3",
+            measurementId: "G-L1KLX0E5XM"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const rtdb = getDatabase(app);
+        const schoolDbRef = ref(rtdb, "school_management_2026/main_db");
+
+        let isApplyingRemoteSnapshot = false;
+        let lastSerializedSent = "";
+        let pushDebounceTimer = null;
+
+        function setFirebaseStatusUI(labelText, isOnline = true) {
+            const sideStatus = document.getElementById("sidebar-db-status");
+            const saveText = document.getElementById("save-status-text");
+            const admStorageMode = document.getElementById("adm-storage-mode");
+
+            if (sideStatus) {
+                sideStatus.innerHTML = isOnline
+                    ? `<i class="fas fa-circle text-[8px] text-emerald-400"></i> ${labelText}`
+                    : `<i class="fas fa-circle text-[8px] text-amber-400"></i> ${labelText}`;
+            }
+            if (saveText) {
+                saveText.textContent = labelText;
+            }
+            if (admStorageMode && isOnline) {
+                admStorageMode.textContent = "Firebase Realtime DB";
+            }
+        }
+
+        function sanitizeForFirebase(obj) {
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        window.__pushDbToFirebaseNow = async function () {
+            if (isApplyingRemoteSnapshot) return;
+            try {
+                const cleanData = sanitizeForFirebase(window.__getSchoolDbState ? window.__getSchoolDbState() : {});
+                if (!cleanData || !cleanData.schoolInfo || !Array.isArray(cleanData.students)) return;
+
+                const payload = {
+                    ...cleanData,
+                    adminConfig: {
+                        ...(cleanData.adminConfig || {}),
+                        isAuthenticated: false,
+                        isLocked: true
+                    },
+                    _updatedAt: Date.now()
+                };
+
+                const serialized = JSON.stringify(payload);
+                if (serialized === lastSerializedSent) return;
+
+                setFirebaseStatusUI("Firebase-এ সেভ হচ্ছে...", true);
+                await set(schoolDbRef, payload);
+                lastSerializedSent = serialized;
+                setFirebaseStatusUI("Firebase-এ সংরক্ষিত", true);
+            } catch (err) {
+                console.error("Firebase write error:", err);
+                setFirebaseStatusUI("Firebase অফলাইন / Rule চেক করুন", false);
+            }
+        };
+
+        window.__scheduleFirebaseSync = function () {
+            if (isApplyingRemoteSnapshot) return;
+            if (pushDebounceTimer) clearTimeout(pushDebounceTimer);
+            pushDebounceTimer = setTimeout(() => {
+                window.__pushDbToFirebaseNow();
+            }, 350);
+        };
+
+        onValue(
+            schoolDbRef,
+            (snapshot) => {
+                const remoteVal = snapshot.val();
+                if (!remoteVal || !remoteVal.schoolInfo || !Array.isArray(remoteVal.students)) {
+                    window.__pushDbToFirebaseNow();
+                    return;
+                }
+
+                const cleanedRemote = sanitizeForFirebase(remoteVal);
+                delete cleanedRemote._updatedAt;
+                lastSerializedSent = JSON.stringify({
+                    ...cleanedRemote,
+                    adminConfig: {
+                        ...(cleanedRemote.adminConfig || {}),
+                        isAuthenticated: false,
+                        isLocked: true
+                    },
+                    _updatedAt: remoteVal._updatedAt
+                });
+
+                if (typeof window.__applyRemoteSchoolDb === "function") {
+                    isApplyingRemoteSnapshot = true;
+                    try {
+                        window.__applyRemoteSchoolDb(cleanedRemote);
+                    } finally {
+                        setTimeout(() => {
+                            isApplyingRemoteSnapshot = false;
+                        }, 100);
+                    }
+                }
+                setFirebaseStatusUI("Firebase Live Sync সক্রিয়", true);
+            },
+            (err) => {
+                console.error("Firebase read error:", err);
+                setFirebaseStatusUI("Firebase অনুমতি/নেটওয়ার্ক সমস্যা", false);
+            }
+        );
+    </script>
 </body>
 </html>`);
                     printWin.document.close();
@@ -5357,6 +5490,22 @@
                     refreshCurrentActiveView();
                 };
                 if (typeof onCloudLoadedFn === 'function') onCloudLoadedFn(db);
+            };
+
+            window.__getSchoolDbState = function() { return db; };
+            window.__applyRemoteSchoolDb = function(remoteData) {
+                const keepSessionAuth = window.__isAdminLoggedIn === true;
+                const keepRole = db.adminConfig ? db.adminConfig.role : 'সুপার এডমিন';
+                db = mergeDatabase(remoteData);
+                db.adminConfig.isAuthenticated = keepSessionAuth;
+                db.adminConfig.isLocked = !keepSessionAuth;
+                if (keepSessionAuth) db.adminConfig.role = keepRole;
+                try {
+                    if (window.localStorage) {
+                        window.localStorage.setItem(DB_KEY, JSON.stringify(db));
+                    }
+                } catch (e) {}
+                refreshCurrentActiveView();
             };
 
             const confirmYesBtn = document.getElementById('confirm-dialog-yes');
