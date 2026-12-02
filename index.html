@@ -721,6 +721,25 @@
                             </button>
                         </div>
                     </div>
+                
+                    <!-- Class Distribution & Recent Notices -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                            <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                                <i class="fas fa-users text-emerald-700"></i> শ্রেণিভিত্তিক শিক্ষার্থী বণ্টন
+                            </h3>
+                            <div id="dash-class-bars" class="space-y-2.5"></div>
+                        </div>
+                        <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                                    <i class="fas fa-bullhorn text-rose-600"></i> সাম্প্রতিক নোটিশ
+                                </h3>
+                                <button type="button" onclick="navigate('routine')" class="text-xs font-bold text-emerald-700 hover:underline">সব দেখুন</button>
+                            </div>
+                            <div id="dash-notice-list" class="space-y-2.5"></div>
+                        </div>
+                    </div>
                 </section>
 
                 <!-- ==================================================== -->
@@ -1261,6 +1280,446 @@
                             </table>
                         </div>
                     </div>
+                    <!-- Sub-tab 2: Marks Entry -->
+                    <div id="res-view-entry" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                            <div class="flex flex-wrap items-center gap-3 flex-1 min-w-[220px]">
+                                <label class="text-xs font-bold text-slate-700">শিক্ষার্থী নির্বাচন:</label>
+                                <select id="marks-student-select" onchange="loadStudentMarksIntoForm()" class="px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold flex-1 max-w-md"></select>
+                            </div>
+                            <div class="inline-flex rounded-lg bg-slate-100 p-1 text-xs font-bold">
+                                <button type="button" id="btn-mode-direct" onclick="setMarksEntryMode('direct')" class="px-3 py-1 rounded-md bg-emerald-700 text-white">সরাসরি মোট নম্বর</button>
+                                <button type="button" id="btn-mode-detailed" onclick="setMarksEntryMode('detailed')" class="px-3 py-1 rounded-md text-slate-600">CQ / MCQ / Prac</button>
+                            </div>
+                        </div>
+
+                        <form onsubmit="event.preventDefault(); saveStudentMarks(event);" class="space-y-4">
+                            <div id="marks-inputs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+
+                            <div class="bg-slate-900 text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+                                <div class="flex flex-wrap items-center gap-6 text-sm">
+                                    <div><span class="text-xs text-slate-400 block">মোট নম্বর</span><strong id="live-res-total" class="text-lg text-amber-300">০</strong></div>
+                                    <div><span class="text-xs text-slate-400 block">সম্ভাব্য GPA</span><strong id="live-res-gpa" class="text-lg text-emerald-300">০.০০</strong></div>
+                                    <div><span class="text-xs text-slate-400 block">অবস্থা</span><span id="live-res-status" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-600 text-white">ফেল</span></div>
+                                </div>
+                                <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow transition">
+                                    <i class="fas fa-save mr-1"></i> নম্বর সংরক্ষণ করুন
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Sub-tab 3: Exam Subjects Settings -->
+                    <div id="res-view-subjects" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-5">
+                        <form onsubmit="event.preventDefault(); addExamSubject(event);" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                            <div class="sm:col-span-4">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">বিষয়ের নাম *</label>
+                                <input type="text" id="sub-new-name" required placeholder="যেমন: উচ্চতর গণিত" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">পূর্ণমান *</label>
+                                <input type="number" id="sub-new-full" required min="1" value="100" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm font-bold text-center">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">পাশ নম্বর *</label>
+                                <input type="number" id="sub-new-pass" required min="1" value="33" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm font-bold text-center">
+                            </div>
+                            <div class="sm:col-span-2 flex items-center gap-2 py-2">
+                                <input type="checkbox" id="sub-new-opt" class="w-4 h-4 rounded accent-emerald-700">
+                                <label for="sub-new-opt" class="text-xs font-bold text-slate-700">৪র্থ বিষয়</label>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2 px-3 rounded-xl text-xs sm:text-sm transition">
+                                    <i class="fas fa-plus mr-1"></i> যুক্ত করুন
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="bg-slate-800 text-white text-xs">
+                                        <th class="py-2.5 px-3">বিষয়ের নাম</th>
+                                        <th class="py-2.5 px-3 text-center">পূর্ণমান</th>
+                                        <th class="py-2.5 px-3 text-center">পাশ নম্বর</th>
+                                        <th class="py-2.5 px-3 text-center">ধরন</th>
+                                        <th class="py-2.5 px-3 text-right">অ্যাকশন</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="exam-subjects-tbody" class="divide-y divide-slate-200"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================================================== -->
+                <!-- MODULE 7: ROUTINE & NOTICE BOARD (রুটিন ও নোটিশ বোর্ড) -->
+                <!-- ==================================================== -->
+                <section id="module-routine" class="app-module hidden space-y-6">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                            <div>
+                                <h3 class="font-bold text-slate-800">সাপ্তাহিক ক্লাস রুটিন</h3>
+                                <p class="text-xs text-slate-500">যেকোনো ঘরের লেখা পরিবর্তন করলে স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে</p>
+                            </div>
+                            <select id="routine-class-select" onchange="renderRoutineTable()" class="px-3.5 py-2 bg-emerald-50 border border-emerald-300 text-emerald-950 rounded-xl text-sm font-bold">
+                                <option value="১ম">১ম শ্রেণি</option>
+                                <option value="২য়">২য় শ্রেণি</option>
+                                <option value="৩য়">৩য় শ্রেণি</option>
+                                <option value="৪র্থ">৪র্থ শ্রেণি</option>
+                                <option value="৫ম">৫ম শ্রেণি</option>
+                                <option value="৬ষ্ঠ">৬ষ্ঠ শ্রেণি</option>
+                                <option value="৭ম">৭ম শ্রেণি</option>
+                                <option value="৮ম" selected>৮ম শ্রেণি</option>
+                                <option value="৯ম">৯ম শ্রেণি</option>
+                                <option value="১০ম">১০ম শ্রেণি</option>
+                            </select>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse border border-slate-300 text-xs sm:text-sm text-center">
+                                <thead>
+                                    <tr class="bg-emerald-950 text-white">
+                                        <th class="border border-slate-300 py-2.5 px-3">বার</th>
+                                        <th class="border border-slate-300 py-2 px-2">১ম পিরিয়ড</th>
+                                        <th class="border border-slate-300 py-2 px-2">২য় পিরিয়ড</th>
+                                        <th class="border border-slate-300 py-2 px-2">৩য় পিরিয়ড</th>
+                                        <th class="border border-slate-300 py-2 px-2">৪র্থ পিরিয়ড</th>
+                                        <th class="border border-slate-300 py-2 px-2 bg-amber-600">বিরতি</th>
+                                        <th class="border border-slate-300 py-2 px-2">৫ম পিরিয়ড</th>
+                                        <th class="border border-slate-300 py-2 px-2">৬ষ্ঠ পিরিয়ড</th>
+                                        <th class="border border-slate-300 py-2 px-2">৭ম পিরিয়ড</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="routine-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <div class="lg:col-span-5 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs h-fit">
+                            <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">
+                                <i class="fas fa-bullhorn text-rose-600"></i> নতুন নোটিশ প্রকাশ করুন
+                            </h3>
+                            <form onsubmit="event.preventDefault(); publishNotice(event);" class="space-y-3">
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">নোটিশের শিরোনাম *</label>
+                                    <input type="text" id="notice-title" required placeholder="যেমন: বার্ষিক পরীক্ষার সময়সূচি প্রকাশ" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">বিস্তারিত বিবরণ *</label>
+                                    <textarea id="notice-body" rows="4" required placeholder="নোটিশের বিস্তারিত তথ্য লিখুন..." class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl text-sm shadow transition">
+                                    <i class="fas fa-paper-plane mr-1"></i> নোটিশ প্রকাশ করুন
+                                </button>
+                            </form>
+                        </div>
+
+                        <div id="notices-full-list" class="lg:col-span-7 space-y-3"></div>
+                    </div>
+                </section>
+
+                <!-- ==================================================== -->
+                <!-- MODULE 8: ADMIN PANEL & SECURITY (এডমিন প্যানেল)       -->
+                <!-- ==================================================== -->
+                <section id="module-admin" class="app-module hidden space-y-6">
+                    <!-- Admin Session & Status Banner -->
+                    <div class="bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white p-5 sm:p-6 rounded-2xl shadow-lg flex flex-wrap items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2.5 flex-wrap">
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-300">এডমিন কন্ট্রোল সেন্টার</span>
+                                <span id="admin-lock-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">সক্রিয় সেশন</span>
+                            </div>
+                            <h3 class="text-lg sm:text-xl font-bold">
+                                সক্রিয় আইডি: <span id="admin-active-user" class="text-amber-300 font-mono">admin</span> •
+                                ভূমিকা: <span id="admin-active-role" class="text-emerald-300">সুপার এডমিন</span>
+                            </h3>
+                            <p class="text-xs text-slate-300">সর্বশেষ লগইন: <span id="admin-last-login">আজ</span></p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="btn-admin-lock-toggle" onclick="toggleAdminLock()" class="bg-amber-400 hover:bg-amber-500 text-emerald-950 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-1.5">
+                                <i class="fas fa-lock"></i> <span>প্যানেল লক করুন</span>
+                            </button>
+                            <button type="button" onclick="logoutAdminSession()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-1.5">
+                                <i class="fas fa-sign-out-alt"></i> <span>লগআউট</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Admin Quick Stats -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                            <div class="text-xs text-slate-500 font-semibold">মোট সংরক্ষিত রেকর্ড</div>
+                            <div id="adm-total-records" class="text-2xl font-bold text-slate-900 mt-1">০</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                            <div class="text-xs text-slate-500 font-semibold">অডিট লগ এন্ট্রি</div>
+                            <div id="adm-total-logs" class="text-2xl font-bold text-emerald-800 mt-1">০</div>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+                            <div class="text-xs text-slate-500 font-semibold">স্টোরেজ ও ক্লাউড মোড</div>
+                            <div id="adm-storage-mode" class="text-lg font-bold text-sky-800 mt-1">লোকাল + মেমরি</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- Left: Credentials, Permissions & Quick Website Content -->
+                        <div class="lg:col-span-6 space-y-6">
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                                <h4 class="font-bold text-slate-800 border-b border-slate-100 pb-2.5 flex items-center gap-2">
+                                    <i class="fas fa-key text-amber-500"></i> এডমিন আইডি ও পাসওয়ার্ড পরিবর্তন
+                                </h4>
+                                <form onsubmit="event.preventDefault(); saveAdminCredentials(event);" class="space-y-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 mb-1">এডমিন ইউজার আইডি</label>
+                                            <input type="text" id="adm-username-input" required class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 mb-1">নতুন পাসওয়ার্ড (কমপক্ষে ৪ অক্ষর)</label>
+                                            <input type="text" id="adm-pin-input" required class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold">
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition">
+                                        <i class="fas fa-save mr-1"></i> ক্রেডেনশিয়াল সংরক্ষণ করুন
+                                    </button>
+                                </form>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                                <h4 class="font-bold text-slate-800 border-b border-slate-100 pb-2.5 flex items-center gap-2">
+                                    <i class="fas fa-user-check text-emerald-700"></i> মডিউল অনুমতি নিয়ন্ত্রণ
+                                </h4>
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer text-xs sm:text-sm font-semibold">
+                                    <span>আইডি কার্ড, প্রবেশপত্র ও প্রশংসাপত্র প্রিন্ট অনুমতি</span>
+                                    <input type="checkbox" id="perm-id-print" onchange="updateAdminPermissions()" class="w-4 h-4 accent-emerald-700">
+                                </label>
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer text-xs sm:text-sm font-semibold">
+                                    <span>পরীক্ষার ফলাফল ও মার্কশিট প্রকাশ অনুমতি</span>
+                                    <input type="checkbox" id="perm-result-pub" onchange="updateAdminPermissions()" class="w-4 h-4 accent-emerald-700">
+                                </label>
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer text-xs sm:text-sm font-semibold">
+                                    <span>ফি কালেকশন ও রশিদ ইস্যু অনুমতি</span>
+                                    <input type="checkbox" id="perm-fee-collect" onchange="updateAdminPermissions()" class="w-4 h-4 accent-emerald-700">
+                                </label>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                                <h4 class="font-bold text-slate-800 border-b border-slate-100 pb-2.5 flex items-center gap-2">
+                                    <i class="fas fa-pen-fancy text-emerald-700"></i> সুপারিন্টেন্ডেন্টের বাণী ও প্রতিষ্ঠান পরিচিতি
+                                </h4>
+                                <form onsubmit="event.preventDefault(); saveAdminQuickContent(event);" class="space-y-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 mb-1">সুপারিন্টেন্ডেন্টের নাম</label>
+                                            <input type="text" id="adm-hm-name" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 mb-1">যোগ্যতা / সংক্ষিপ্ত পরিচিতি</label>
+                                            <input type="text" id="adm-hm-qual" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">সুপারিন্টেন্ডেন্টের বাণী</label>
+                                        <textarea id="adm-hm-msg" rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm"></textarea>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">প্রতিষ্ঠান পরিচিতি</label>
+                                        <textarea id="adm-about-desc" rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm"></textarea>
+                                    </div>
+                                    <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition">
+                                        <i class="fas fa-check mr-1"></i> ওয়েবসাইট কন্টেন্ট আপডেট করুন
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Right: Audit Logs & Admin Gallery Manager -->
+                        <div class="lg:col-span-6 space-y-6">
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                                    <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                                        <i class="fas fa-history text-sky-700"></i> সাম্প্রতিক কার্যকলাপের অডিট লগ
+                                    </h4>
+                                    <button type="button" onclick="clearAuditLogs()" class="text-xs font-bold text-rose-600 hover:underline">লগ পরিষ্কার</button>
+                                </div>
+                                <div id="admin-audit-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                                <h4 class="font-bold text-slate-800 border-b border-slate-100 pb-2.5 flex items-center gap-2">
+                                    <i class="fas fa-images text-amber-600"></i> গ্যালারি ছবি ব্যবস্থাপনা
+                                </h4>
+                                <form onsubmit="event.preventDefault(); saveAdminGalleryPhoto(event);" class="space-y-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                                    <input type="hidden" id="adm-gal-edit-id">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ছবির শিরোনাম *</label>
+                                        <input type="text" id="adm-gal-title" required placeholder="যেমন: বার্ষিক ক্রীড়া দিবস" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ছবির লিংক (URL) বা ব্রাউজ করুন *</label>
+                                        <div class="flex items-center gap-2.5">
+                                            <img id="adm-gal-preview" src="" alt="Gallery Preview" class="hidden w-14 h-11 rounded-lg object-cover border border-slate-300 shrink-0">
+                                            <input type="text" id="adm-gal-url" required oninput="syncImagePreviewInput('adm-gal-url', 'adm-gal-preview')" placeholder="https://..." class="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-mono">
+                                            <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3 py-2 rounded-xl shrink-0">
+                                                <i class="fas fa-upload"></i>
+                                                <input type="file" accept="image/*" onchange="handleBrowseImageUpload(event, 'adm-gal-url', 'adm-gal-preview', 600)" class="hidden">
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button type="submit" id="adm-gal-submit-btn" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2 rounded-xl text-xs transition">
+                                            <i class="fas fa-plus-circle mr-1"></i> গ্যালারিতে ছবি যোগ / আপডেট করুন
+                                        </button>
+                                        <button type="button" id="adm-gal-cancel-btn" onclick="resetAdminGalleryForm()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-2 rounded-xl text-xs transition">
+                                            বাতিল
+                                        </button>
+                                    </div>
+                                </form>
+                                <div id="admin-gallery-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================================================== -->
+                <!-- MODULE 9: SETTINGS & BACKUP (সেটিংস ও ব্যাকআপ)         -->
+                <!-- ==================================================== -->
+                <section id="module-settings" class="app-module hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                        <!-- School Info Form -->
+                        <div class="lg:col-span-7 bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+                            <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-3 flex items-center gap-2">
+                                <i class="fas fa-school text-emerald-700"></i> প্রতিষ্ঠানের মৌলিক তথ্য ও পরিচিতি
+                            </h3>
+                            <form onsubmit="event.preventDefault(); saveSchoolInfo(event);" class="space-y-3.5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">প্রতিষ্ঠানের নাম *</label>
+                                        <input type="text" id="set-school-name" required class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">EIIN নম্বর *</label>
+                                        <input type="text" id="set-eiin" required class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">শিক্ষাবর্ষ</label>
+                                        <input type="text" id="set-year" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ঠিকানা</label>
+                                        <input type="text" id="set-address" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">সুপারিন্টেন্ডেন্টের নাম</label>
+                                        <input type="text" id="set-headmaster" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">যোগ্যতা / সংক্ষিপ্ত পরিচিতি</label>
+                                        <input type="text" id="set-hm-qualification" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">সুপারিন্টেন্ডেন্টের বাণী</label>
+                                    <textarea id="set-hm-message" rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm"></textarea>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">প্রতিষ্ঠান পরিচিতি</label>
+                                    <textarea id="set-about-desc" rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm"></textarea>
+                                </div>
+                                <button type="submit" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-5 py-2.5 rounded-xl text-sm shadow transition">
+                                    <i class="fas fa-save mr-1"></i> প্রতিষ্ঠানের তথ্য সংরক্ষণ করুন
+                                </button>
+                            </form>
+
+                            <div class="pt-4 border-t border-slate-200 space-y-3">
+                                <h4 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                                    <i class="fas fa-photo-video text-emerald-700"></i> গ্যালারি ছবি যোগ ও সম্পাদনা
+                                </h4>
+                                <form onsubmit="event.preventDefault(); saveGalleryPhoto(event);" class="space-y-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+                                    <input type="hidden" id="gal-edit-id">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ছবির শিরোনাম *</label>
+                                        <input type="text" id="gal-title-input" required placeholder="ছবির শিরোনাম লিখুন" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">ছবির লিংক (URL) বা ব্রাউজ করুন *</label>
+                                        <div class="flex items-center gap-2.5">
+                                            <img id="gal-preview" src="" alt="Preview" class="hidden w-14 h-11 rounded-lg object-cover border border-slate-300 shrink-0">
+                                            <input type="text" id="gal-url-input" required oninput="syncImagePreviewInput('gal-url-input', 'gal-preview')" placeholder="https://..." class="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-mono">
+                                            <label class="cursor-pointer bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3 py-2 rounded-xl shrink-0">
+                                                <i class="fas fa-upload"></i>
+                                                <input type="file" accept="image/*" onchange="handleBrowseImageUpload(event, 'gal-url-input', 'gal-preview', 600)" class="hidden">
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <button type="submit" id="gal-submit-btn" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2 rounded-xl text-xs transition">
+                                            <i class="fas fa-plus-circle mr-1"></i> গ্যালারিতে ছবি যোগ / আপডেট করুন
+                                        </button>
+                                        <button type="button" id="gal-cancel-btn" onclick="resetGalleryForm()" class="hidden bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3 py-2 rounded-xl text-xs transition">
+                                            বাতিল
+                                        </button>
+                                    </div>
+                                </form>
+                                <div id="settings-gallery-list" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- Backup, Restore & Cloud Sync -->
+                        <div class="lg:col-span-5 space-y-5">
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3.5">
+                                <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-3 flex items-center gap-2">
+                                    <i class="fas fa-database text-amber-600"></i> ব্যাকআপ ও রিস্টোর (JSON)
+                                </h3>
+                                <p class="text-xs text-slate-500 leading-relaxed">
+                                    সকল শিক্ষার্থী, শিক্ষক, হাজিরা, ফি রশিদ, পরীক্ষার নম্বর ও সেটিংসের সম্পূর্ণ ব্যাকআপ JSON ফাইল হিসেবে সংরক্ষণ বা রিস্টোর করুন।
+                                </p>
+                                <div class="flex flex-wrap gap-2.5">
+                                    <button type="button" onclick="exportFullJSON()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5">
+                                        <i class="fas fa-download"></i> ব্যাকআপ ডাউনলোড
+                                    </button>
+                                    <label class="cursor-pointer bg-sky-700 hover:bg-sky-800 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition flex items-center gap-1.5">
+                                        <i class="fas fa-upload"></i> ব্যাকআপ রিস্টোর
+                                        <input type="file" accept=".json,application/json" onchange="importFullJSON(event)" class="hidden">
+                                    </label>
+                                </div>
+                                <div class="pt-3 border-t border-slate-100">
+                                    <button type="button" onclick="confirmResetDemoData()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold px-4 py-2 rounded-xl text-xs transition flex items-center gap-1.5">
+                                        <i class="fas fa-rotate-left"></i> ডিফল্ট ডেমো ডাটা রিসেট করুন
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3.5">
+                                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                                    <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                                        <i class="fas fa-cloud text-sky-700"></i> রিমোট ক্লাউড সিঙ্ক (বিকল্প)
+                                    </h3>
+                                    <span id="cloud-sync-pill" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">অপেক্ষমাণ</span>
+                                </div>
+                                <p class="text-xs text-slate-500">
+                                    Firebase ছাড়াও অতিরিক্ত ব্যাকআপ হিসেবে ক্লাউড সিঙ্ক আইডি ব্যবহার করতে পারেন। (Firebase Realtime Database ও Firestore নিচে স্বয়ংক্রিয়ভাবে সংযুক্ত রয়েছে।)
+                                </p>
+                                <input type="text" id="cloud-bin-id" placeholder="ক্লাউড সিঙ্ক আইডি (ঐচ্ছিক)" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono">
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" onclick="setupOrPushCloudSync()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition">
+                                        <i class="fas fa-cloud-upload-alt mr-1"></i> ক্লাউডে সেভ ও সিঙ্ক
+                                    </button>
+                                    <button type="button" onclick="pullFromCloudSync(false)" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3.5 py-2 rounded-xl text-xs transition">
+                                        <i class="fas fa-cloud-download-alt mr-1"></i> ক্লাউড থেকে লোড
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
                 </section>
 
             </main>
@@ -2108,9 +2567,6 @@
                 }
                 if (db.cloudSync && db.cloudSync.binId) {
                     scheduleRemoteCloudPush();
-                }
-                if (typeof window.__scheduleFirebaseSync === 'function') {
-                    window.__scheduleFirebaseSync();
                 }
                 updateSaveStatusUI(savedAnywhere ? 'saved' : 'saved');
                 return true;
@@ -5162,136 +5618,6 @@
             }, 350);
         };
     <\/script>
-
-    <!-- ==================================================== -->
-    <!-- FIREBASE REALTIME DATABASE LIVE SYNC (udcc-8a36c)     -->
-    <!-- ==================================================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import {
-            getDatabase,
-            ref,
-            set,
-            onValue
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyCIo9fpP2wSjRgmX3GknSx33oZWtwan9Cc",
-            authDomain: "udcc-8a36c.firebaseapp.com",
-            databaseURL: "https://udcc-8a36c-default-rtdb.firebaseio.com",
-            projectId: "udcc-8a36c",
-            storageBucket: "udcc-8a36c.firebasestorage.app",
-            messagingSenderId: "971272247818",
-            appId: "1:971272247818:web:acbea2fb1506cb1a135df3",
-            measurementId: "G-L1KLX0E5XM"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const rtdb = getDatabase(app);
-        const schoolDbRef = ref(rtdb, "school_management_2026/main_db");
-
-        let isApplyingRemoteSnapshot = false;
-        let lastSerializedSent = "";
-        let pushDebounceTimer = null;
-
-        function setFirebaseStatusUI(labelText, isOnline = true) {
-            const sideStatus = document.getElementById("sidebar-db-status");
-            const saveText = document.getElementById("save-status-text");
-            const admStorageMode = document.getElementById("adm-storage-mode");
-
-            if (sideStatus) {
-                sideStatus.innerHTML = isOnline
-                    ? `<i class="fas fa-circle text-[8px] text-emerald-400"></i> ${labelText}`
-                    : `<i class="fas fa-circle text-[8px] text-amber-400"></i> ${labelText}`;
-            }
-            if (saveText) {
-                saveText.textContent = labelText;
-            }
-            if (admStorageMode && isOnline) {
-                admStorageMode.textContent = "Firebase Realtime DB";
-            }
-        }
-
-        function sanitizeForFirebase(obj) {
-            return JSON.parse(JSON.stringify(obj));
-        }
-
-        window.__pushDbToFirebaseNow = async function () {
-            if (isApplyingRemoteSnapshot) return;
-            try {
-                const cleanData = sanitizeForFirebase(window.__getSchoolDbState ? window.__getSchoolDbState() : {});
-                if (!cleanData || !cleanData.schoolInfo || !Array.isArray(cleanData.students)) return;
-
-                const payload = {
-                    ...cleanData,
-                    adminConfig: {
-                        ...(cleanData.adminConfig || {}),
-                        isAuthenticated: false,
-                        isLocked: true
-                    },
-                    _updatedAt: Date.now()
-                };
-
-                const serialized = JSON.stringify(payload);
-                if (serialized === lastSerializedSent) return;
-
-                setFirebaseStatusUI("Firebase-এ সেভ হচ্ছে...", true);
-                await set(schoolDbRef, payload);
-                lastSerializedSent = serialized;
-                setFirebaseStatusUI("Firebase-এ সংরক্ষিত", true);
-            } catch (err) {
-                console.error("Firebase write error:", err);
-                setFirebaseStatusUI("Firebase অফলাইন / Rule চেক করুন", false);
-            }
-        };
-
-        window.__scheduleFirebaseSync = function () {
-            if (isApplyingRemoteSnapshot) return;
-            if (pushDebounceTimer) clearTimeout(pushDebounceTimer);
-            pushDebounceTimer = setTimeout(() => {
-                window.__pushDbToFirebaseNow();
-            }, 350);
-        };
-
-        onValue(
-            schoolDbRef,
-            (snapshot) => {
-                const remoteVal = snapshot.val();
-                if (!remoteVal || !remoteVal.schoolInfo || !Array.isArray(remoteVal.students)) {
-                    window.__pushDbToFirebaseNow();
-                    return;
-                }
-
-                const cleanedRemote = sanitizeForFirebase(remoteVal);
-                delete cleanedRemote._updatedAt;
-                lastSerializedSent = JSON.stringify({
-                    ...cleanedRemote,
-                    adminConfig: {
-                        ...(cleanedRemote.adminConfig || {}),
-                        isAuthenticated: false,
-                        isLocked: true
-                    },
-                    _updatedAt: remoteVal._updatedAt
-                });
-
-                if (typeof window.__applyRemoteSchoolDb === "function") {
-                    isApplyingRemoteSnapshot = true;
-                    try {
-                        window.__applyRemoteSchoolDb(cleanedRemote);
-                    } finally {
-                        setTimeout(() => {
-                            isApplyingRemoteSnapshot = false;
-                        }, 100);
-                    }
-                }
-                setFirebaseStatusUI("Firebase Live Sync সক্রিয়", true);
-            },
-            (err) => {
-                console.error("Firebase read error:", err);
-                setFirebaseStatusUI("Firebase অনুমতি/নেটওয়ার্ক সমস্যা", false);
-            }
-        );
-    </script>
 </body>
 </html>`);
                     printWin.document.close();
@@ -5492,22 +5818,6 @@
                 if (typeof onCloudLoadedFn === 'function') onCloudLoadedFn(db);
             };
 
-            window.__getSchoolDbState = function() { return db; };
-            window.__applyRemoteSchoolDb = function(remoteData) {
-                const keepSessionAuth = window.__isAdminLoggedIn === true;
-                const keepRole = db.adminConfig ? db.adminConfig.role : 'সুপার এডমিন';
-                db = mergeDatabase(remoteData);
-                db.adminConfig.isAuthenticated = keepSessionAuth;
-                db.adminConfig.isLocked = !keepSessionAuth;
-                if (keepSessionAuth) db.adminConfig.role = keepRole;
-                try {
-                    if (window.localStorage) {
-                        window.localStorage.setItem(DB_KEY, JSON.stringify(db));
-                    }
-                } catch (e) {}
-                refreshCurrentActiveView();
-            };
-
             const confirmYesBtn = document.getElementById('confirm-dialog-yes');
             if (confirmYesBtn) {
                 confirmYesBtn.onclick = () => {
@@ -5578,5 +5888,105 @@
             }
         })();
     </script>
+
+    <!-- ==================================================== -->
+    <!-- FIREBASE REALTIME DATABASE & FIRESTORE CLOUD SYNC     -->
+    <!-- ==================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+        const firebaseConfig = {
+          apiKey: "AIzaSyCIo9fpP2wSjRgmX3GknSx33oZWtwan9Cc",
+          authDomain: "udcc-8a36c.firebaseapp.com",
+          databaseURL: "https://udcc-8a36c-default-rtdb.firebaseio.com",
+          projectId: "udcc-8a36c",
+          storageBucket: "udcc-8a36c.firebasestorage.app",
+          messagingSenderId: "971272247818",
+          appId: "1:971272247818:web:acbea2fb1506cb1a135df3",
+          measurementId: "G-L1KLX0E5XM"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const rtdb = getDatabase(app);
+        const firestore = getFirestore(app);
+
+        const schoolPath = "schoolManagement/ksidm_2026";
+        const rtdbRef = ref(rtdb, schoolPath);
+        const fsDocRef = doc(firestore, "schools", "ksidm_2026");
+
+        let isApplyingRemoteState = false;
+        let lastSerializedPush = "";
+
+        function attachFirebaseSync() {
+            if (typeof window.__bindCloudSync !== "function") return;
+
+            window.__bindCloudSync(
+                (currentDb) => {
+                    if (isApplyingRemoteState) return;
+                    const payload = {
+                        data: JSON.stringify(currentDb),
+                        updatedAt: Date.now()
+                    };
+                    if (payload.data === lastSerializedPush) return;
+                    lastSerializedPush = payload.data;
+
+                    set(rtdbRef, payload).catch(() => {});
+                    setDoc(fsDocRef, payload, { merge: true }).catch(() => {});
+                },
+                (initialDb) => {
+                    const applyIncomingRaw = (rawStr) => {
+                        if (!rawStr || typeof rawStr !== "string") return;
+                        if (rawStr === lastSerializedPush) return;
+                        try {
+                            const parsed = JSON.parse(rawStr);
+                            if (parsed && parsed.schoolInfo && Array.isArray(parsed.students)) {
+                                lastSerializedPush = rawStr;
+                                isApplyingRemoteState = true;
+                                if (typeof window.__applyCloudDb === "function") {
+                                    window.__applyCloudDb(parsed);
+                                }
+                                isApplyingRemoteState = false;
+                            }
+                        } catch (e) {
+                            isApplyingRemoteState = false;
+                        }
+                    };
+
+                    onValue(rtdbRef, (snap) => {
+                        const val = snap.val();
+                        if (val && val.data) {
+                            applyIncomingRaw(val.data);
+                        } else if (val && val.schoolInfo && Array.isArray(val.students)) {
+                            applyIncomingRaw(JSON.stringify(val));
+                        } else if (initialDb) {
+                            const initRaw = JSON.stringify(initialDb);
+                            lastSerializedPush = initRaw;
+                            set(rtdbRef, { data: initRaw, updatedAt: Date.now() }).catch(() => {});
+                            setDoc(fsDocRef, { data: initRaw, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+                        }
+                    });
+
+                    onSnapshot(fsDocRef, (snap) => {
+                        if (!snap.exists()) return;
+                        const docData = snap.data();
+                        if (docData && docData.data) {
+                            applyIncomingRaw(docData.data);
+                        }
+                    });
+                }
+            );
+        }
+
+        if (typeof window.__bindCloudSync === "function") {
+            attachFirebaseSync();
+        } else {
+            window.addEventListener("DOMContentLoaded", attachFirebaseSync);
+            window.addEventListener("load", attachFirebaseSync);
+        }
+    </script>
+
 </body>
 </html>
