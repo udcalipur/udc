@@ -150,6 +150,29 @@
             </div>
         </header>
 
+        <!-- ==================================================== -->
+        <!-- DYNAMIC INSTITUTION IMAGE SLIDER (ডায়নামিক ছবি স্লাইড) -->
+        <!-- ==================================================== -->
+        <section id="web-top-slider" class="relative w-full bg-slate-950 overflow-hidden border-b border-emerald-900/40 select-none">
+            <div id="hero-slider-track" class="relative w-full h-[260px] sm:h-[380px] lg:h-[470px]">
+                <!-- স্লাইডগুলো জাভাস্ক্রিপ্টের মাধ্যমে স্বয়ংক্রিয়ভাবে লোড হবে -->
+            </div>
+
+            <!-- পূর্ববর্তী ও পরবর্তী বাটন (Prev / Next Arrows) -->
+            <button type="button" onclick="moveHeroSlide(-1)" aria-label="পূর্ববর্তী ছবি" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-950/60 hover:bg-amber-400 text-white hover:text-emerald-950 border border-white/20 backdrop-blur-xs flex items-center justify-center shadow-lg transition">
+                <i class="fas fa-chevron-left text-sm sm:text-base"></i>
+            </button>
+            <button type="button" onclick="moveHeroSlide(1)" aria-label="পরবর্তী ছবি" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-950/60 hover:bg-amber-400 text-white hover:text-emerald-950 border border-white/20 backdrop-blur-xs flex items-center justify-center shadow-lg transition">
+                <i class="fas fa-chevron-right text-sm sm:text-base"></i>
+            </button>
+
+            <!-- নিচের স্লাইড ইন্ডিকেটর ডট (Pagination Dots) -->
+            <div id="hero-slider-dots" class="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 bg-slate-950/50 px-3 py-1.5 rounded-full backdrop-blur-xs border border-white/15">
+                <!-- ডাইনামিক ডট -->
+            </div>
+        </section>
+
+
         <!-- Hero Banner Section -->
         <section id="web-hero" class="relative bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white overflow-hidden">
             <div class="max-w-7xl mx-auto px-4 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -3298,6 +3321,8 @@
                     `).join('');
                 }
 
+                renderTopHeroSlider();
+
                 const marqueeEl = document.getElementById('web-notice-marquee');
                 if (marqueeEl && db.notices.length > 0) {
                     marqueeEl.textContent = db.notices.map(n => `★ ${n.title} (${toBn(n.date)})`).join('   |   ');
@@ -3342,6 +3367,80 @@
                         </div>
                     `).join('');
                 }
+            }
+
+            let heroSlideIndex = 0;
+            let heroSlideTimer = null;
+
+            function renderTopHeroSlider() {
+                const track = document.getElementById('hero-slider-track');
+                const dotsBox = document.getElementById('hero-slider-dots');
+                if (!track || !dotsBox) return;
+
+                const photos = (Array.isArray(db.galleryPhotos) && db.galleryPhotos.length > 0)
+                    ? db.galleryPhotos
+                    : (typeof defaultDatabase !== 'undefined' && Array.isArray(defaultDatabase.galleryPhotos) ? defaultDatabase.galleryPhotos : []);
+
+                if (!photos.length) return;
+                if (heroSlideIndex >= photos.length) heroSlideIndex = 0;
+
+                track.innerHTML = photos.map((p, idx) => `
+                    <div class="hero-slide-item absolute inset-0 transition-opacity duration-700 ease-in-out ${idx === heroSlideIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}">
+                        <img src="${p.url}" onerror="this.src='https://placehold.co/1200x500/064e3b/ffffff?text=Campus+View'" alt="${p.title}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/35 to-transparent"></div>
+                        <div class="absolute bottom-10 sm:bottom-14 left-0 right-0 max-w-7xl mx-auto px-6 sm:px-14 text-white">
+                            <span class="inline-flex items-center gap-1.5 bg-amber-400 text-emerald-950 text-[11px] sm:text-xs font-bold px-3 py-1 rounded-full shadow">
+                                <i class="fas fa-camera"></i> ${db.schoolInfo.name}
+                            </span>
+                            <h3 class="text-xl sm:text-3xl lg:text-4xl font-bold mt-2 drop-shadow-md leading-snug">
+                                ${p.title}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-emerald-100/90 mt-1">
+                                ${db.schoolInfo.address} • শিক্ষাবর্ষ ${db.schoolInfo.year}
+                            </p>
+                        </div>
+                    </div>
+                `).join('');
+
+                dotsBox.innerHTML = photos.map((_, idx) => `
+                    <button type="button" onclick="goToHeroSlide(${idx})" aria-label="স্লাইড ${idx + 1}" class="h-2.5 rounded-full transition-all duration-300 ${idx === heroSlideIndex ? 'w-7 bg-amber-400' : 'w-2.5 bg-white/50 hover:bg-white'}"></button>
+                `).join('');
+
+                startHeroSlideAutoPlay();
+            }
+
+            function goToHeroSlide(index) {
+                const slides = document.querySelectorAll('.hero-slide-item');
+                if (!slides.length) return;
+                heroSlideIndex = (index + slides.length) % slides.length;
+                slides.forEach((el, idx) => {
+                    if (idx === heroSlideIndex) {
+                        el.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+                        el.classList.add('opacity-100', 'z-10');
+                    } else {
+                        el.classList.remove('opacity-100', 'z-10');
+                        el.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+                    }
+                });
+                const dots = document.querySelectorAll('#hero-slider-dots button');
+                dots.forEach((dot, idx) => {
+                    dot.className = `h-2.5 rounded-full transition-all duration-300 ${idx === heroSlideIndex ? 'w-7 bg-amber-400' : 'w-2.5 bg-white/50 hover:bg-white'}`;
+                });
+                startHeroSlideAutoPlay();
+            }
+
+            function moveHeroSlide(step) {
+                goToHeroSlide(heroSlideIndex + step);
+            }
+
+            function startHeroSlideAutoPlay() {
+                if (heroSlideTimer) clearInterval(heroSlideTimer);
+                heroSlideTimer = setInterval(() => {
+                    const slides = document.querySelectorAll('.hero-slide-item');
+                    if (slides.length > 1) {
+                        goToHeroSlide(heroSlideIndex + 1);
+                    }
+                }, 4500);
             }
 
             function searchPublicResult(e) {
