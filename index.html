@@ -93,10 +93,10 @@
                 <div class="flex flex-wrap items-center gap-4">
                     <span><i class="fas fa-id-badge text-amber-400 mr-1"></i> EIIN: <strong id="web-top-eiin">১০৮৭০৫</strong></span>
                     <span><i class="fas fa-map-marker-alt text-amber-400 mr-1"></i> <span id="web-top-address">বোয়ালমারী, ফরিদপুর</span></span>
-                    <span class="hidden sm:inline"><i class="fas fa-phone-alt text-amber-400 mr-1"></i> ০১৭১১-০০১১২২</span>
+                    <span class="hidden sm:inline"><i class="fas fa-phone-alt text-amber-400 mr-1"></i> <span id="web-top-phone">০১৭১১-০০১১২২</span></span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <span class="bg-amber-400 text-emerald-950 font-bold px-2.5 py-0.5 rounded-full text-[11px]">ভর্তি চলছে ২০২৬</span>
+                    <span class="bg-amber-400 text-emerald-950 font-bold px-2.5 py-0.5 rounded-full text-[11px]">ভর্তি চলছে <span id="web-top-year">২০২৬</span></span>
                     <button type="button" onclick="switchAppMode('admin')" class="bg-white/15 hover:bg-amber-400 hover:text-emerald-950 text-white font-bold px-3 py-1 rounded-lg transition flex items-center gap-1.5">
                         <i class="fas fa-lock"></i> এডমিন লগইন
                     </button>
@@ -194,37 +194,67 @@
                 </div>
             </div>
 
-            <!-- Side-by-Side Superintendent Profile (Left) & Message (Right) Inside Top Section -->
+            <!-- Side-by-Side President (সভাপতি) & Superintendent (সুপারিন্টেন্ডেন্ট) Profiles + Messages -->
             <div class="max-w-7xl mx-auto px-4 pb-12">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-                    <!-- Left Box: Superintendent Profile -->
-                    <div class="lg:col-span-5 bg-white text-slate-900 rounded-3xl p-5 shadow-xl border border-emerald-200/40 flex items-center gap-4">
-                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-emerald-900 to-teal-800 text-amber-400 flex items-center justify-center text-3xl shrink-0 shadow">
-                            <i class="fas fa-user-tie"></i>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+                    <!-- Left Column: President Profile & Message (সভাপতির প্রোফাইল ও বাণী) -->
+                    <div class="bg-white text-slate-900 rounded-3xl p-5 sm:p-6 shadow-xl border border-amber-200/60 border-t-4 border-t-amber-400 flex flex-col justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div id="web-president-photo-wrap" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-600 text-emerald-950 flex items-center justify-center text-3xl shrink-0 shadow overflow-hidden">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div class="min-w-0 flex-1 space-y-1">
+                                <span class="inline-block text-[11px] font-bold bg-amber-100 text-amber-950 px-2.5 py-0.5 rounded-full">
+                                    সভাপতির প্রোফাইল
+                                </span>
+                                <h3 id="web-president-name" class="text-base sm:text-lg font-bold text-slate-900 truncate">আলহাজ্ব কাজী সিরাজুল ইসলাম</h3>
+                                <p class="text-xs font-semibold text-amber-800">
+                                    <span id="web-president-designation">সভাপতি, ম্যানেজিং কমিটি</span> • <span id="web-pres-school">কাজী সিরাজুল ইসলাম দাখিল মাদ্রাসা</span>
+                                </p>
+                                <p id="web-president-qualification" class="text-xs text-slate-500">বিশিষ্ট শিক্ষানুরাগী ও সমাজসেবক</p>
+                            </div>
                         </div>
-                        <div class="min-w-0 flex-1 space-y-1">
-                            <span class="inline-block text-[11px] font-bold bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full">
-                                সুপারিন্টেন্ডেন্ট প্রোফাইল
-                            </span>
-                            <h3 id="web-headmaster-name-2" class="text-base sm:text-lg font-bold text-slate-900 truncate">মোহা: ইউনুছ আলী</h3>
-                            <p class="text-xs font-semibold text-emerald-800">
-                                <span id="web-hm-designation-2">সুপারিন্টেন্ডেন্ট</span>, <span id="web-hm-school-2">কাজী সিরাজুল ইসলাম দাখিল মাদ্রাসা</span>
+                        <div class="bg-amber-50/70 rounded-2xl p-3.5 border border-amber-200/70">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-bold text-amber-950 flex items-center gap-1.5">
+                                    <i class="fas fa-quote-left text-amber-600"></i> সভাপতির বাণী
+                                </span>
+                                <span class="text-[10px] text-slate-400 font-semibold">ম্যানেজিং কমিটি</span>
+                            </div>
+                            <p id="web-president-message" class="text-xs sm:text-sm text-slate-700 leading-relaxed italic">
+                                "দ্বীনি ও আধুনিক শিক্ষার সমন্বয়ে একটি আদর্শ শিক্ষা প্রতিষ্ঠান গড়ে তোলাই আমাদের অঙ্গীকার। শিক্ষার্থীদের নৈতিক চরিত্র গঠন ও মেধা বিকাশে পরিচালনা পর্ষদ সর্বদা পাশে রয়েছে।"
                             </p>
-                            <p id="web-hm-qualification-2" class="text-xs text-slate-500">কামিল, বি.এড • মাদ্রাসা শিক্ষাসেবায় নিবেদিত</p>
                         </div>
                     </div>
 
-                    <!-- Right Box: Superintendent Message -->
-                    <div class="lg:col-span-7 bg-white text-slate-900 rounded-3xl p-5 sm:p-6 shadow-xl border border-emerald-200/40 border-l-4 border-l-amber-400 flex flex-col justify-center">
-                        <div class="flex items-center justify-between gap-2 mb-1.5">
-                            <span class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
-                                <i class="fas fa-quote-left text-amber-500"></i> সুপারিন্টেন্ডেন্টের বাণী
-                            </span>
-                            <span class="text-[11px] text-slate-400 font-semibold">প্রধানের বক্তব্য</span>
+                    <!-- Right Column: Superintendent Profile & Message (সুপারিন্টেন্ডেন্টের প্রোফাইল ও বাণী) -->
+                    <div class="bg-white text-slate-900 rounded-3xl p-5 sm:p-6 shadow-xl border border-emerald-200/60 border-t-4 border-t-emerald-700 flex flex-col justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div id="web-hm-photo-wrap" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-emerald-900 to-teal-800 text-amber-400 flex items-center justify-center text-3xl shrink-0 shadow overflow-hidden">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="min-w-0 flex-1 space-y-1">
+                                <span class="inline-block text-[11px] font-bold bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full">
+                                    সুপারিন্টেন্ডেন্ট প্রোফাইল
+                                </span>
+                                <h3 id="web-headmaster-name-2" class="text-base sm:text-lg font-bold text-slate-900 truncate">মোহা: ইউনুছ আলী</h3>
+                                <p class="text-xs font-semibold text-emerald-800">
+                                    <span id="web-hm-designation-2">সুপারিন্টেন্ডেন্ট</span> • <span id="web-hm-school-2">কাজী সিরাজুল ইসলাম দাখিল মাদ্রাসা</span>
+                                </p>
+                                <p id="web-hm-qualification-2" class="text-xs text-slate-500">কামিল, বি.এড • মাদ্রাসা শিক্ষাসেবায় নিবেদিত</p>
+                            </div>
                         </div>
-                        <p id="web-headmaster-message" class="text-xs sm:text-sm text-slate-700 leading-relaxed italic">
-                            "শিক্ষা শুধু পাঠ্যপুস্তক মুখস্থ করার বিষয় নয়, বরং একজন শিক্ষার্থীকে সৎ, দেশপ্রেমিক ও বিজ্ঞানমনস্ক সুনাগরিক হিসেবে গড়ে তোলাই আমাদের মূল লক্ষ্য।"
-                        </p>
+                        <div class="bg-emerald-50/70 rounded-2xl p-3.5 border border-emerald-200/70">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+                                    <i class="fas fa-quote-left text-emerald-700"></i> সুপারিন্টেন্ডেন্টের বাণী
+                                </span>
+                                <span class="text-[10px] text-slate-400 font-semibold">প্রধানের বক্তব্য</span>
+                            </div>
+                            <p id="web-headmaster-message" class="text-xs sm:text-sm text-slate-700 leading-relaxed italic">
+                                "শিক্ষা শুধু পাঠ্যপুস্তক মুখস্থ করার বিষয় নয়, বরং একজন শিক্ষার্থীকে সৎ, দেশপ্রেমিক ও বিজ্ঞানমনস্ক সুনাগরিক হিসেবে গড়ে তোলাই আমাদের মূল লক্ষ্য।"
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -473,7 +503,7 @@
                 <div class="space-y-2">
                     <h4 id="web-footer-name" class="text-white font-bold text-base">কাজী সিরাজুল ইসলাম দাখিল মাদ্রাসা</h4>
                     <p id="web-footer-address" class="text-slate-400">বোয়ালমারী, ফরিদপুর • EIIN: ১০৮৭০৫</p>
-                    <p class="text-slate-400">মাধ্যমিক ও উচ্চমাধ্যমিক শিক্ষা বোর্ড, ঢাকা অধিভুক্ত একটি ঐতিহ্যবাহী বিদ্যাপীঠ।</p>
+                    <p class="text-slate-400">বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড, ঢাকা অধিভুক্ত একটি ঐতিহ্যবাহী দ্বীনি ও আধুনিক বিদ্যাপীঠ।</p>
                 </div>
                 <div class="space-y-1.5">
                     <h4 class="text-white font-bold text-base mb-2">গুরুত্বপূর্ণ লিংক</h4>
@@ -930,11 +960,32 @@
                                 <i class="fas fa-money-bill-wave text-emerald-700"></i> ফি কালেকশন ফর্ম (একাধিক ফি একসাথে)
                             </h3>
                             <form id="multi-fee-collection-form" onsubmit="event.preventDefault(); collectFee(event);" class="space-y-3.5">
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1">শিক্ষার্থী নির্বাচন করুন</label>
-                                    <select id="fee-student-select" required class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium">
-                                        <!-- Populated dynamically -->
-                                    </select>
+                                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                                    <div class="sm:col-span-5">
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">শ্রেণি নির্বাচন</label>
+                                        <select id="fee-form-class-filter" onchange="filterFeeStudentDropdown()" class="w-full px-3 py-2 bg-emerald-50 border border-emerald-300 text-emerald-950 rounded-xl text-sm font-bold">
+                                            <option value="all">সকল শ্রেণি</option>
+                                            <option value="১ম">১ম শ্রেণি</option>
+                                            <option value="২য়">২য় শ্রেণি</option>
+                                            <option value="৩য়">৩য় শ্রেণি</option>
+                                            <option value="৪র্থ">৪র্থ শ্রেণি</option>
+                                            <option value="৫ম">৫ম শ্রেণি</option>
+                                            <option value="৬ষ্ঠ">৬ষ্ঠ শ্রেণি</option>
+                                            <option value="৭ম">৭ম শ্রেণি</option>
+                                            <option value="৮ম">৮ম শ্রেণি</option>
+                                            <option value="৯ম">৯ম শ্রেণি</option>
+                                            <option value="১০ম">১০ম শ্রেণি</option>
+                                        </select>
+                                    </div>
+                                    <div class="sm:col-span-7">
+                                        <div class="flex items-center justify-between mb-1">
+                                            <label class="block text-xs font-bold text-slate-700">শিক্ষার্থী নির্বাচন করুন</label>
+                                            <span id="fee-form-student-count" class="text-[11px] font-bold text-emerald-700"></span>
+                                        </div>
+                                        <select id="fee-student-select" required class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium">
+                                            <!-- Populated dynamically -->
+                                        </select>
+                                    </div>
                                 </div>
 
                                 <div class="grid grid-cols-2 gap-3">
@@ -1524,6 +1575,31 @@
                                         <label class="block text-xs font-bold text-slate-700 mb-1">সুপারিন্টেন্ডেন্টের বাণী</label>
                                         <textarea id="adm-hm-msg" rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm"></textarea>
                                     </div>
+                                    <div class="pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 mb-1">সভাপতির নাম</label>
+                                            <input type="text" id="adm-pres-name" class="w-full px-3 py-2 bg-amber-50/50 border border-amber-300 rounded-xl text-sm font-semibold">
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-bold text-slate-700 mb-1">সভাপতির পদবি / পরিচিতি</label>
+                                            <input type="text" id="adm-pres-qual" class="w-full px-3 py-2 bg-amber-50/50 border border-amber-300 rounded-xl text-sm">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">সভাপতির ছবি (URL বা ব্রাউজ করুন - ঐচ্ছিক)</label>
+                                        <div class="flex items-center gap-2">
+                                            <img id="adm-pres-photo-preview" src="" alt="President" class="hidden w-11 h-11 rounded-xl object-cover border border-amber-300 shrink-0">
+                                            <input type="text" id="adm-pres-photo" oninput="syncImagePreviewInput('adm-pres-photo', 'adm-pres-photo-preview')" placeholder="https://..." class="flex-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono">
+                                            <label class="cursor-pointer bg-amber-500 hover:bg-amber-600 text-emerald-950 text-xs font-bold px-3 py-2 rounded-xl shrink-0">
+                                                <i class="fas fa-upload"></i>
+                                                <input type="file" accept="image/*" onchange="handleBrowseImageUpload(event, 'adm-pres-photo', 'adm-pres-photo-preview', 320)" class="hidden">
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">সভাপতির বাণী</label>
+                                        <textarea id="adm-pres-msg" rows="3" class="w-full px-3 py-2 bg-amber-50/50 border border-amber-300 rounded-xl text-sm"></textarea>
+                                    </div>
                                     <div>
                                         <label class="block text-xs font-bold text-slate-700 mb-1">প্রতিষ্ঠান পরিচিতি</label>
                                         <textarea id="adm-about-desc" rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm"></textarea>
@@ -1628,6 +1704,31 @@
                                     <label class="block text-xs font-bold text-slate-700 mb-1">সুপারিন্টেন্ডেন্টের বাণী</label>
                                     <textarea id="set-hm-message" rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm"></textarea>
                                 </div>
+                                <div class="pt-2 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">সভাপতির নাম</label>
+                                        <input type="text" id="set-president-name" class="w-full px-3 py-2 bg-amber-50/50 border border-amber-300 rounded-xl text-sm font-semibold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1">সভাপতির পদবি / পরিচিতি</label>
+                                        <input type="text" id="set-president-qual" class="w-full px-3 py-2 bg-amber-50/50 border border-amber-300 rounded-xl text-sm">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">সভাপতির ছবি (URL বা ব্রাউজ করুন - ঐচ্ছিক)</label>
+                                    <div class="flex items-center gap-2">
+                                        <img id="set-pres-photo-preview" src="" alt="President" class="hidden w-11 h-11 rounded-xl object-cover border border-amber-300 shrink-0">
+                                        <input type="text" id="set-president-photo" oninput="syncImagePreviewInput('set-president-photo', 'set-pres-photo-preview')" placeholder="https://..." class="flex-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono">
+                                        <label class="cursor-pointer bg-amber-500 hover:bg-amber-600 text-emerald-950 text-xs font-bold px-3 py-2 rounded-xl shrink-0">
+                                            <i class="fas fa-upload"></i>
+                                            <input type="file" accept="image/*" onchange="handleBrowseImageUpload(event, 'set-president-photo', 'set-pres-photo-preview', 320)" class="hidden">
+                                        </label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1">সভাপতির বাণী</label>
+                                    <textarea id="set-president-message" rows="3" class="w-full px-3 py-2 bg-amber-50/50 border border-amber-300 rounded-xl text-sm"></textarea>
+                                </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1">প্রতিষ্ঠান পরিচিতি</label>
                                     <textarea id="set-about-desc" rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm"></textarea>
@@ -1718,8 +1819,6 @@
                             </div>
                         </div>
                     </div>
-                </section>
-
                 </section>
 
             </main>
@@ -2248,6 +2347,10 @@
                     headmaster: 'মোহা: ইউনুছ আলী',
                     hmQualification: 'কামিল, বি.এড • মাদ্রাসা শিক্ষাসেবায় নিবেদিত',
                     hmMessage: 'শিক্ষা শুধু পাঠ্যপুস্তক মুখস্থ করার বিষয় নয়, বরং একজন শিক্ষার্থীকে সৎ, দেশপ্রেমিক ও বিজ্ঞানমনস্ক সুনাগরিক হিসেবে গড়ে তোলাই আমাদের মূল লক্ষ্য। ডিজিটাল বাংলাদেশ বিনির্মাণে আমাদের প্রতিষ্ঠানে অনলাইন রেজাল্ট, ডিজিটাল হাজিরা এবং আধুনিক সহশিক্ষা কার্যক্রম চালু রয়েছে। অভিভাবক ও শিক্ষার্থীদের সার্বিক সহযোগিতায় আমরা আরও এগিয়ে যেতে চাই।',
+                    presidentName: 'আলহাজ্ব কাজী সিরাজুল ইসলাম',
+                    presidentQualification: 'বিশিষ্ট শিক্ষানুরাগী ও সমাজসেবক',
+                    presidentPhoto: '',
+                    presidentMessage: 'দ্বীনি ও আধুনিক শিক্ষার সমন্বয়ে একটি আদর্শ শিক্ষা প্রতিষ্ঠান গড়ে তোলাই আমাদের অঙ্গীকার। শিক্ষার্থীদের নৈতিক চরিত্র গঠন ও মেধা বিকাশে পরিচালনা পর্ষদ সর্বদা পাশে রয়েছে।',
                     aboutDescription: 'ঐতিহ্যবাহী এই শিক্ষা প্রতিষ্ঠানে অভিজ্ঞ শিক্ষকমণ্ডলী, আধুনিক বিজ্ঞানাগার, সমৃদ্ধ গ্রন্থাগার ও মাল্টিমিডিয়া শ্রেণিকক্ষের মাধ্যমে শিক্ষার্থীদের নৈতিক ও মানসম্মত শিক্ষা প্রদান করা হয়।',
                     examName: 'বার্ষিক পরীক্ষা ২০২৬'
                 },
@@ -2706,6 +2809,14 @@
                 if (qualEl) db.schoolInfo.hmQualification = qualEl.value.trim();
                 if (msgEl) db.schoolInfo.hmMessage = msgEl.value.trim();
                 if (aboutEl) db.schoolInfo.aboutDescription = aboutEl.value.trim();
+                const presNameEl = document.getElementById('set-president-name');
+                const presQualEl = document.getElementById('set-president-qual');
+                const presPhotoEl = document.getElementById('set-president-photo');
+                const presMsgEl = document.getElementById('set-president-message');
+                if (presNameEl) db.schoolInfo.presidentName = presNameEl.value.trim();
+                if (presQualEl) db.schoolInfo.presidentQualification = presQualEl.value.trim();
+                if (presPhotoEl) db.schoolInfo.presidentPhoto = presPhotoEl.value.trim();
+                if (presMsgEl) db.schoolInfo.presidentMessage = presMsgEl.value.trim();
                 recordAuditLog(`প্রতিষ্ঠানের মৌলিক তথ্য, সুপারিন্টেন্ডেন্টের বাণী ও পরিচিতি হালনাগাদ করা হয়েছে: ${db.schoolInfo.name}`);
                 saveDatabase();
                 syncBranding();
@@ -3156,6 +3267,20 @@
                 setTxt('web-headmaster-message', cleanMsg);
                 setTxt('web-about-description', info.aboutDescription || '');
                 setTxt('web-hm-school-2', info.name);
+
+                setTxt('web-president-name', info.presidentName || 'আলহাজ্ব কাজী সিরাজুল ইসলাম');
+                setTxt('web-president-qualification', info.presidentQualification || 'বিশিষ্ট শিক্ষানুরাগী ও সমাজসেবক');
+                setTxt('web-pres-school', info.name);
+                const cleanPresMsg = info.presidentMessage ? `"${info.presidentMessage.replace(/^"|"$/g, '')}"` : '';
+                setTxt('web-president-message', cleanPresMsg);
+                const presPhotoWrap = document.getElementById('web-president-photo-wrap');
+                if (presPhotoWrap) {
+                    if (info.presidentPhoto) {
+                        presPhotoWrap.innerHTML = `<img src="${info.presidentPhoto}" onerror="this.outerHTML='<i class=\'fas fa-user-shield\'></i>'" alt="${info.presidentName || 'সভাপতি'}" class="w-full h-full object-cover">`;
+                    } else {
+                        presPhotoWrap.innerHTML = '<i class="fas fa-user-shield"></i>';
+                    }
+                }
                 setTxt('web-footer-name', info.name);
                 setTxt('web-footer-address', `${info.address} • EIIN: ${info.eiin}`);
                 setTxt('web-copy-name', info.name);
@@ -3212,6 +3337,7 @@
                                 <span class="inline-block text-xs font-bold text-amber-900 bg-amber-100 px-2.5 py-0.5 rounded-full mt-0.5">${t.designation}</span>
                                 <p class="text-xs text-slate-600 mt-1">বিষয়: <strong>${t.subject}</strong></p>
                                 <p class="text-[11px] text-slate-400">${t.qualification}</p>
+                                ${t.phone ? `<p class="text-xs font-semibold text-emerald-800 mt-1"><i class="fas fa-phone-alt text-[10px] mr-1 text-emerald-700"></i>মোবাইল: <span>${toBn(t.phone)}</span></p>` : ''}
                             </div>
                         </div>
                     `).join('');
@@ -4449,7 +4575,45 @@
                 }
             }
 
+            function filterFeeStudentDropdown(preserveStudentId = null) {
+                const clsSel = document.getElementById('fee-form-class-filter');
+                const stSel = document.getElementById('fee-student-select');
+                const countBadge = document.getElementById('fee-form-student-count');
+                if (!stSel) return;
+                const selectedClass = clsSel ? clsSel.value : 'all';
+                const currentVal = preserveStudentId || stSel.value;
+
+                const filteredStudents = (selectedClass === 'all'
+                    ? db.students
+                    : db.students.filter(s => s.className === selectedClass))
+                    .slice()
+                    .sort((a, b) => a.roll - b.roll);
+
+                if (countBadge) {
+                    countBadge.textContent = `${toBn(filteredStudents.length)} জন`;
+                }
+
+                if (filteredStudents.length === 0) {
+                    stSel.innerHTML = '<option value="">এই শ্রেণিতে কোনো শিক্ষার্থী নেই</option>';
+                    return;
+                }
+
+                stSel.innerHTML = filteredStudents
+                    .map(s => `<option value="${s.id}">${s.nameBn} - ${s.className} (রোল: ${toBn(s.roll)})</option>`)
+                    .join('');
+
+                if (currentVal && filteredStudents.some(s => s.id === currentVal)) {
+                    stSel.value = currentVal;
+                }
+            }
+
             function selectStudentForFeeCollection(studentId, dueAmount = 500) {
+                const targetSt = db.students.find(s => s.id === studentId);
+                const clsSel = document.getElementById('fee-form-class-filter');
+                if (clsSel && targetSt) {
+                    clsSel.value = targetSt.className;
+                }
+                filterFeeStudentDropdown(studentId);
                 const sel = document.getElementById('fee-student-select');
                 if (sel) {
                     sel.value = studentId;
@@ -4486,8 +4650,7 @@
             }
 
             function renderFeesModule() {
-                const select = document.getElementById('fee-student-select');
-                select.innerHTML = db.students.map(s => `<option value="${s.id}">${s.nameBn} - ${s.className} (রোল: ${toBn(s.roll)})</option>`).join('');
+                filterFeeStudentDropdown();
                 if (!document.getElementById('fee-date').value) {
                     document.getElementById('fee-date').value = new Date().toISOString().split('T')[0];
                 }
@@ -5378,6 +5541,17 @@
                 if (hmQualEl) hmQualEl.value = db.schoolInfo.hmQualification || '';
                 if (hmMsgEl) hmMsgEl.value = db.schoolInfo.hmMessage || '';
                 if (aboutEl) aboutEl.value = db.schoolInfo.aboutDescription || '';
+                const admPresNameEl = document.getElementById('adm-pres-name');
+                const admPresQualEl = document.getElementById('adm-pres-qual');
+                const admPresPhotoEl = document.getElementById('adm-pres-photo');
+                const admPresMsgEl = document.getElementById('adm-pres-msg');
+                if (admPresNameEl) admPresNameEl.value = db.schoolInfo.presidentName || '';
+                if (admPresQualEl) admPresQualEl.value = db.schoolInfo.presidentQualification || '';
+                if (admPresPhotoEl) {
+                    admPresPhotoEl.value = db.schoolInfo.presidentPhoto || '';
+                    syncImagePreviewInput('adm-pres-photo', 'adm-pres-photo-preview');
+                }
+                if (admPresMsgEl) admPresMsgEl.value = db.schoolInfo.presidentMessage || '';
                 renderAdminGalleryList();
 
                 const lockPill = document.getElementById('admin-lock-pill');
@@ -5425,6 +5599,14 @@
                 db.schoolInfo.hmQualification = document.getElementById('adm-hm-qual').value.trim();
                 db.schoolInfo.hmMessage = document.getElementById('adm-hm-msg').value.trim();
                 db.schoolInfo.aboutDescription = document.getElementById('adm-about-desc').value.trim();
+                const admPresName = document.getElementById('adm-pres-name');
+                const admPresQual = document.getElementById('adm-pres-qual');
+                const admPresPhoto = document.getElementById('adm-pres-photo');
+                const admPresMsg = document.getElementById('adm-pres-msg');
+                if (admPresName) db.schoolInfo.presidentName = admPresName.value.trim();
+                if (admPresQual) db.schoolInfo.presidentQualification = admPresQual.value.trim();
+                if (admPresPhoto) db.schoolInfo.presidentPhoto = admPresPhoto.value.trim();
+                if (admPresMsg) db.schoolInfo.presidentMessage = admPresMsg.value.trim();
                 recordAuditLog('এডমিন প্যানেল থেকে সুপারিন্টেন্ডেন্টের বাণী ও প্রতিষ্ঠান পরিচিতি হালনাগাদ করা হয়েছে');
                 saveDatabase();
                 renderPublicWebsite();
@@ -5581,6 +5763,17 @@
                 if (qualEl) qualEl.value = info.hmQualification || '';
                 if (msgEl) msgEl.value = info.hmMessage || '';
                 if (aboutEl) aboutEl.value = info.aboutDescription || '';
+                const setPresName = document.getElementById('set-president-name');
+                const setPresQual = document.getElementById('set-president-qual');
+                const setPresPhoto = document.getElementById('set-president-photo');
+                const setPresMsg = document.getElementById('set-president-message');
+                if (setPresName) setPresName.value = info.presidentName || '';
+                if (setPresQual) setPresQual.value = info.presidentQualification || '';
+                if (setPresPhoto) {
+                    setPresPhoto.value = info.presidentPhoto || '';
+                    syncImagePreviewInput('set-president-photo', 'set-pres-photo-preview');
+                }
+                if (setPresMsg) setPresMsg.value = info.presidentMessage || '';
                 renderSettingsGalleryList();
                 const binInput = document.getElementById('cloud-bin-id');
                 if (binInput && db.cloudSync && db.cloudSync.binId) {
@@ -5744,6 +5937,7 @@
             window.recalculateMultiFeeTotal = recalculateMultiFeeTotal;
             window.filterFeeListByCategory = filterFeeListByCategory;
             window.switchFeeLedgerView = switchFeeLedgerView;
+            window.filterFeeStudentDropdown = filterFeeStudentDropdown;
             window.selectStudentForFeeCollection = selectStudentForFeeCollection;
             window.renderFeesModule = renderFeesModule;
             window.collectFee = collectFee;
